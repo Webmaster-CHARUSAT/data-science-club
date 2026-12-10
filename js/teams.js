@@ -1,4 +1,5 @@
 const memberContainer = document.querySelector("#memberContainer");
+const previousTeamContainer = document.querySelector("#previousTeamContainer");
 const almContainer = document.querySelector("#almContainer");
 
 function addTeamMembers(memberList, container) {
@@ -15,17 +16,25 @@ function addTeamMembers(memberList, container) {
     >
       <!-- Profile Picture-->
       <div class="advisor_thumb">
-        <img class="img-fluid" src="${mem.img_path}" alt="" />
+        <img
+          class="img-fluid"
+          src="${mem.img_path}"
+          alt="${mem.name}"
+          loading="eager"
+        />
         <!-- Social Info-->
-        <div class="social-info">
-          <a
-            href="${mem.url}"
+        ${
+          mem.url
+            ? `<div class="social-info">
+          <a href="${mem.url}" target="_blank" rel="noopener noreferrer"
             ><i
               class="uil uil-linkedin"
               style="font-size: 1.5rem !important"
             ></i
           ></a>
-        </div>
+        </div>`
+            : ""
+        }
       </div>
       <!-- Team Details-->
       <div class="single_advisor_details_info">
@@ -38,7 +47,108 @@ function addTeamMembers(memberList, container) {
   });
 }
 
+function addCurrentTeamMembers(memberList, container) {
+  memberList.forEach((mem) => {
+    container.insertAdjacentHTML(
+      "beforeend",
+      `<div class="tc-slide">
+        <div class="tc-card">
+          <div class="tc-img-wrap">
+            <img src="${mem.img_path}" alt="${mem.name}" loading="eager" />
+            ${
+              mem.url
+                ? `<div class="tc-social">
+                    <a href="${mem.url}" target="_blank" rel="noopener noreferrer" aria-label="${mem.name} on LinkedIn">
+                      <i class="uil uil-linkedin"></i>
+                    </a>
+                  </div>`
+                : ""
+            }
+          </div>
+          <div class="tc-info">
+            <h6>${mem.name}</h6>
+            <p>${mem.designation}</p>
+          </div>
+        </div>
+      </div>`
+    );
+  });
+}
+
 let teamMembers = [
+  {
+    name: "Om Italiya",
+    img_path: "images/team/2026-2027 team/Om Italiya-24IT029.jpeg",
+    designation: "Lead",
+  },
+  {
+    name: "Heer Ghevariya",
+    img_path: "images/team/2026-2027 team/Heer_Ghevariya_24IT025.jpeg",
+    designation: "Co-Lead",
+  },
+  {
+    name: "Smit Goyani",
+    img_path: "images/team/2026-2027 team/Smit Goyani - 24IT026.png",
+    designation: "Teaching Lead",
+  },
+  {
+    name: "Abhi Kakadiya",
+    img_path: "images/team/2026-2027 team/Abhi-Kakadiya-24IT035.jpg",
+    designation: "Technical Team",
+  },
+  {
+    name: "Nishra Gajkandh",
+    img_path: "images/team/2026-2027 team/Nishra_Gajkandh-24CE031.jpg",
+    designation: "Teaching Team",
+  },
+  {
+    name: "Parikshit Matieda",
+    img_path: "images/team/2026-2027 team/Parikshit Matieda-24IT049.jpg",
+    designation: "Teaching Team",
+  },
+  {
+    name: "Parth Mavani",
+    img_path: "images/team/2026-2027 team/Parth Mavani-24It050.png",
+    designation: "Teaching Team",
+  },
+  {
+    name: "Shreeja Vaishnani",
+    img_path: "images/team/2026-2027 team/Shreeja Vaishnani-24CE138.png",
+    designation: "Teaching Team",
+  },
+  {
+    name: "Krina Parikh",
+    img_path: "images/team/2026-2027 team/Krina Parikh.jpeg",
+    designation: "Web Developer",
+  },
+  {
+    name: "Rushit Shah",
+    img_path: "images/team/2026-2027 team/rushit shah-25ce110.jpg",
+    designation: "Web Developer",
+  },
+  {
+    name: "Utsav Babariya",
+    img_path: "images/team/2026-2027 team/Utsav_Babariya-24IT003.jpg",
+    designation: "Graphic Designer",
+  },
+  {
+    name: "Devansh Parikh",
+    img_path: "images/team/2026-2027 team/Devansh Parikh.jpeg",
+    designation: "Content Writer",
+  },
+  {
+    name: "Meet Nakarani",
+    img_path: "images/team/2026-2027 team/MEET NAKARANI 24IT053.jpg",
+    designation: "Publicity Head",
+  },
+  {
+    name: "Priyanshi Gajiwala",
+    img_path: "images/team/2026-2027 team/Priyanshi Gajiwala.jpeg",
+    designation: "Team Member",
+  },
+];
+
+let previousTeamMembers = [
   {
     name: "Rinkal Mav",
     url: "https://www.linkedin.com/in/rinkal-mav/",
@@ -164,5 +274,6 @@ let almMembers = [
   },
 ];
 
-addTeamMembers(teamMembers, memberContainer);
+addCurrentTeamMembers(teamMembers, memberContainer);
+addTeamMembers(previousTeamMembers, previousTeamContainer);
 addTeamMembers(almMembers, almContainer);

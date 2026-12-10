@@ -20,41 +20,59 @@ function initScripts() {
 
   // Slick carousel – only init if .responsive elements exist
   if (jQuery(".responsive").length) {
-    jQuery(".responsive").slick({
-      dots: true,
-      infinite: true,
-      slidesToShow: 3,
-      slidesToScroll: 1,
-      variableWidth: false,
-      autoplay: true,
-      autoplaySpeed: 1000,
-      responsive: [
-        {
-          breakpoint: 1200,
-          settings: {
-            slidesToShow: 2,
-            slidesToScroll: 1,
-            infinite: true,
-            dots: true,
-          },
-        },
-        {
-          breakpoint: 600,
-          settings: {
-            slidesToShow: 1,
-            slidesToScroll: 1,
-            arrows: false,
-          },
-        },
-        {
-          breakpoint: 480,
-          settings: {
-            slidesToShow: 1,
-            slidesToScroll: 1,
-            arrows: false,
-          },
-        },
-      ],
+    jQuery(".responsive").each(function () {
+      var isCurrentTeam = this.id === "memberContainer";
+      jQuery(this).slick({
+        dots: true,
+        infinite: true,
+        slidesToShow: isCurrentTeam ? 4 : 3,
+        slidesToScroll: 1,
+        variableWidth: false,
+        autoplay: true,
+        autoplaySpeed: 1000,
+        responsive: isCurrentTeam
+          ? [
+              {
+                breakpoint: 1200,
+                settings: { slidesToShow: 3 },
+              },
+              {
+                breakpoint: 900,
+                settings: { slidesToShow: 2 },
+              },
+              {
+                breakpoint: 600,
+                settings: { slidesToShow: 1, arrows: false },
+              },
+            ]
+          : [
+              {
+                breakpoint: 1200,
+                settings: {
+                  slidesToShow: 2,
+                  slidesToScroll: 1,
+                  infinite: true,
+                  dots: true,
+                },
+              },
+              {
+                breakpoint: 600,
+                settings: {
+                  slidesToShow: 1,
+                  slidesToScroll: 1,
+                  arrows: false,
+                },
+              },
+              {
+                breakpoint: 480,
+                settings: {
+                  slidesToShow: 1,
+                  slidesToScroll: 1,
+                  arrows: false,
+                },
+              },
+            ],
+      });
     });
   }
 

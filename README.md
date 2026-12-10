@@ -46,6 +46,7 @@ data-science-club/
 ├── images/                     # All site images
 │   ├── club logo/              # Club logo (favicon + navbar)
 │   ├── faculty image/          # Faculty coordinator portraits
+│   ├── team/2026-2027 team/    # Current team portraits
 │   ├── team/Previous team/     # Previous team portraits
 │   ├── events/                 # Event posters, photos, and reports
 │   └── site/                   # Shared site illustrations
