@@ -2,52 +2,7 @@ const memberContainer = document.querySelector("#memberContainer");
 const previousTeamContainer = document.querySelector("#previousTeamContainer");
 const almContainer = document.querySelector("#almContainer");
 
-function addTeamMembers(memberList, container) {
-  memberList.forEach((mem) => {
-    container.innerHTML += `<div class="col-12 col-sm-6 col-lg-3">
-    <div
-      class="single_advisor_profile wow fadeInUp"
-      data-wow-delay="0.5s"
-      style="
-        visibility: visible;
-        animation-delay: 0.5s;
-        animation-name: fadeInUp;
-      "
-    >
-      <!-- Profile Picture-->
-      <div class="advisor_thumb">
-        <img
-          class="img-fluid"
-          src="${mem.img_path}"
-          alt="${mem.name}"
-          loading="eager"
-        />
-        <!-- Social Info-->
-        ${
-          mem.url
-            ? `<div class="social-info">
-          <a href="${mem.url}" target="_blank" rel="noopener noreferrer"
-            ><i
-              class="uil uil-linkedin"
-              style="font-size: 1.5rem !important"
-            ></i
-          ></a>
-        </div>`
-            : ""
-        }
-      </div>
-      <!-- Team Details-->
-      <div class="single_advisor_details_info">
-        <h6>${mem.name}</h6>
-        <p class="designation">${mem.designation}</p>
-      </div>
-    </div>
-    </div>
-    `;
-  });
-}
-
-function addCurrentTeamMembers(memberList, container) {
+function addTeamMemberCards(memberList, container) {
   memberList.forEach((mem) => {
     container.insertAdjacentHTML(
       "beforeend",
@@ -89,7 +44,7 @@ let teamMembers = [
   {
     name: "Smit Goyani",
     img_path: "images/team/2026-2027 team/Smit Goyani - 24IT026.png",
-    designation: "Teaching Lead",
+    designation: "Tech Lead",
   },
   {
     name: "Abhi Kakadiya",
@@ -99,22 +54,22 @@ let teamMembers = [
   {
     name: "Nishra Gajkandh",
     img_path: "images/team/2026-2027 team/Nishra_Gajkandh-24CE031.jpg",
-    designation: "Teaching Team",
+    designation: "Technical Team",
   },
   {
     name: "Parikshit Matieda",
     img_path: "images/team/2026-2027 team/Parikshit Matieda-24IT049.jpg",
-    designation: "Teaching Team",
+    designation: "Technical Team",
   },
   {
     name: "Parth Mavani",
     img_path: "images/team/2026-2027 team/Parth Mavani-24It050.png",
-    designation: "Teaching Team",
+    designation: "Technical Team",
   },
   {
     name: "Shreeja Vaishnani",
     img_path: "images/team/2026-2027 team/Shreeja Vaishnani-24CE138.png",
-    designation: "Teaching Team",
+    designation: "Technical Team",
   },
   {
     name: "Krina Parikh",
@@ -144,7 +99,7 @@ let teamMembers = [
   {
     name: "Priyanshi Gajiwala",
     img_path: "images/team/2026-2027 team/Priyanshi Gajiwala.jpeg",
-    designation: "Team Member",
+    designation: "Social Media Manager",
   },
 ];
 
@@ -274,6 +229,6 @@ let almMembers = [
   },
 ];
 
-addCurrentTeamMembers(teamMembers, memberContainer);
-addTeamMembers(previousTeamMembers, previousTeamContainer);
-addTeamMembers(almMembers, almContainer);
+addTeamMemberCards(teamMembers, memberContainer);
+addTeamMemberCards(previousTeamMembers, previousTeamContainer);
+addTeamMemberCards(almMembers, almContainer);

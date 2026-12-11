@@ -373,13 +373,63 @@ body {
   color: #ffffff;
 }
 
-/* Current-team cards follow the supplied team-page design */
-#memberContainer .tc-slide {
+/* Team cards follow the supplied team-page design */
+#team-members .responsive.slick-slider {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  touch-action: pan-y;
+}
+
+#team-members .responsive .slick-list {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+#team-members .responsive .slick-track {
+  position: relative;
+  top: 0;
+  left: 0;
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+#team-members .responsive .slick-track::before,
+#team-members .responsive .slick-track::after {
+  display: table;
+  content: "";
+}
+
+#team-members .responsive .slick-track::after {
+  clear: both;
+}
+
+#team-members .responsive .slick-slide {
+  display: none;
+  float: left;
+  height: 100%;
+  min-height: 1px;
+}
+
+#team-members .responsive.slick-initialized .slick-slide {
+  display: block;
+}
+
+#team-members .responsive:not(.slick-initialized) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#team-members .tc-slide {
   padding: 0 10px;
   outline: none;
 }
 
-#memberContainer .tc-card {
+#team-members .tc-card {
   position: relative;
   overflow: hidden;
   border-radius: 14px;
@@ -389,20 +439,20 @@ body {
     box-shadow 350ms;
 }
 
-#memberContainer .tc-card:hover,
-#memberContainer .tc-card:focus-within {
+#team-members .tc-card:hover,
+#team-members .tc-card:focus-within {
   transform: translateY(-8px) scale(1.02);
   box-shadow: 0 18px 40px rgba(255, 133, 95, 0.25);
 }
 
-#memberContainer .tc-img-wrap {
+#team-members .tc-img-wrap {
   position: relative;
   height: 360px;
   overflow: hidden;
   background: #111;
 }
 
-#memberContainer .tc-img-wrap img {
+#team-members .tc-img-wrap img {
   display: block;
   width: 100%;
   height: 100%;
@@ -411,12 +461,12 @@ body {
   transition: transform 500ms ease;
 }
 
-#memberContainer .tc-card:hover .tc-img-wrap img,
-#memberContainer .tc-card:focus-within .tc-img-wrap img {
+#team-members .tc-card:hover .tc-img-wrap img,
+#team-members .tc-card:focus-within .tc-img-wrap img {
   transform: scale(1.08);
 }
 
-#memberContainer .tc-img-wrap::after {
+#team-members .tc-img-wrap::after {
   position: absolute;
   bottom: -40px;
   left: -25%;
@@ -428,30 +478,30 @@ body {
   transition: background 350ms;
 }
 
-#memberContainer .tc-card:hover .tc-img-wrap::after,
-#memberContainer .tc-card:focus-within .tc-img-wrap::after {
+#team-members .tc-card:hover .tc-img-wrap::after,
+#team-members .tc-card:focus-within .tc-img-wrap::after {
   background: rgba(50, 57, 48, 0.95);
 }
 
-#memberContainer .tc-social {
+#team-members .tc-social {
   position: absolute;
   right: 12px;
   bottom: 6px;
   z-index: 2;
 }
 
-#memberContainer .tc-social a {
+#team-members .tc-social a {
   color: #0d6efd;
   font-size: 1.4rem;
   transition: color 200ms;
 }
 
-#memberContainer .tc-card:hover .tc-social a,
-#memberContainer .tc-card:focus-within .tc-social a {
+#team-members .tc-card:hover .tc-social a,
+#team-members .tc-card:focus-within .tc-social a {
   color: #ffffff;
 }
 
-#memberContainer .tc-info {
+#team-members .tc-info {
   position: relative;
   padding: 18px 18px 16px;
   background: rgba(32, 32, 32, 0.92);
@@ -459,7 +509,7 @@ body {
   transition: background 350ms;
 }
 
-#memberContainer .tc-info::before {
+#team-members .tc-info::before {
   position: absolute;
   top: 10px;
   right: 18px;
@@ -471,17 +521,17 @@ body {
   transition: background 350ms;
 }
 
-#memberContainer .tc-card:hover .tc-info,
-#memberContainer .tc-card:focus-within .tc-info {
+#team-members .tc-card:hover .tc-info,
+#team-members .tc-card:focus-within .tc-info {
   background: rgba(50, 57, 48, 0.95);
 }
 
-#memberContainer .tc-card:hover .tc-info::before,
-#memberContainer .tc-card:focus-within .tc-info::before {
+#team-members .tc-card:hover .tc-info::before,
+#team-members .tc-card:focus-within .tc-info::before {
   background: #ffffff;
 }
 
-#memberContainer .tc-info h6 {
+#team-members .tc-info h6 {
   margin: 0;
   color: #ffffff;
   font-family: "Poppins", sans-serif;
@@ -489,7 +539,7 @@ body {
   transition: color 300ms;
 }
 
-#memberContainer .tc-info p {
+#team-members .tc-info p {
   margin: 0;
   color: #aaa;
   font-family: "Prompt", sans-serif;
@@ -497,16 +547,34 @@ body {
   transition: color 300ms;
 }
 
-#memberContainer .tc-card:hover .tc-info h6,
-#memberContainer .tc-card:hover .tc-info p,
-#memberContainer .tc-card:focus-within .tc-info h6,
-#memberContainer .tc-card:focus-within .tc-info p {
+#team-members .tc-card:hover .tc-info h6,
+#team-members .tc-card:hover .tc-info p,
+#team-members .tc-card:focus-within .tc-info h6,
+#team-members .tc-card:focus-within .tc-info p {
   color: #ffffff;
 }
 
 @media only screen and (max-width: 600px) {
-  #memberContainer .tc-img-wrap {
+  #team-members .tc-img-wrap {
     height: 320px;
+  }
+}
+
+@media only screen and (max-width: 1199px) {
+  #team-members .responsive:not(.slick-initialized) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media only screen and (max-width: 899px) {
+  #team-members .responsive:not(.slick-initialized) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  #team-members .responsive:not(.slick-initialized) {
+    grid-template-columns: 1fr;
   }
 }
 
